@@ -4,22 +4,25 @@
     public class City
     {
 
-        public City(string resident, string cityname, string mayor, string climate)
+        public City(List<string> residents, string cityname, string mayor, string climate, DateTime datenow)
         {
             Id = Guid.NewGuid();
-            Resident = resident;
+            Residents = residents ?? new List<string>();
             CityName = cityname;
             Mayor = mayor;
             Climate = climate;
+            DateNow = datenow;
         }
-        public string Resident { get; set; }
+        public List<string> Residents { get; set; }
 
         public string CityName { get; set; }
 
         public string Mayor { get; set; }
 
         public string Climate { get; set; }
+
         public Guid Id { get; set; }
 
+        public DateTime DateNow { get; set; }   
     }
 }

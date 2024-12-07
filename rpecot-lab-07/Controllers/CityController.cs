@@ -39,15 +39,16 @@ namespace rpecot_lab_07.Controllers
         {
             var oldCity = _cityRepository.City.FirstOrDefault(x => x.Id == id);
 
-            if (oldCity != null)
+            if (oldCity == null)
             {
                 return _cityRepository.City;
             }
-
+    
+            oldCity.Residents = newCity.Residents;
             oldCity.CityName = newCity.CityName;
-            oldCity.Resident = newCity.Resident;
             oldCity.Mayor = newCity.Mayor;
             oldCity.Climate = newCity.Climate;
+            oldCity.DateNow = newCity.DateNow;
 
             return _cityRepository.City;
         }
