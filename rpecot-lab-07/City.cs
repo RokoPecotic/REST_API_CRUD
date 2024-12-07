@@ -6,7 +6,7 @@
 
         public City(string resident, string cityname, string mayor, string climate)
         {
-            Id = Random.Shared.NextInt64();
+            Id = Guid.NewGuid();
             Resident = resident;
             CityName = cityname;
             Mayor = mayor;
@@ -19,7 +19,7 @@
         public string Mayor { get; set; }
 
         public string Climate { get; set; }
-        public long Id { get; set; }
+        public Guid Id { get; set; }
 
     }
 }

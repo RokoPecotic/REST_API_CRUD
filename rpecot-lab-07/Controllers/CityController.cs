@@ -24,7 +24,31 @@ namespace rpecot_lab_07.Controllers
         [HttpPost("new")]
         public IEnumerable<City> AddNewCity([FromBody] City city)
         {
+            city.Id = Guid.NewGuid();
             _cityRepository.City.Add(city);
+            return _cityRepository.City;
+        }
+        [HttpDelete("delete/{id}")]
+        public IEnumerable<City> DeleteCity([FromRoute] Guid id)
+        {
+            _cityRepository.City = _cityRepository.City.Where(x => x.Id != id).ToList();
+            return _cityRepository.City;
+        }
+        [HttpPost("edit/{id}")]
+        public IEnumerable<City> EditCity([FromRoute] Guid id, [FromBody] City newCity)
+        {
+            var oldCity = _cityRepository.City.FirstOrDefault(x => x.Id == id);
+
+            if (oldCity != null)
+            {
+                return _cityRepository.City;
+            }
+
+            oldCity.CityName = newCity.CityName;
+            oldCity.Resident = newCity.Resident;
+            oldCity.Mayor = newCity.Mayor;
+            oldCity.Climate = newCity.Climate;
+
             return _cityRepository.City;
         }
 
