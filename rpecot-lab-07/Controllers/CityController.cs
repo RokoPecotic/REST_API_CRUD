@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using rpecot_lab_07.Repositories;
 
 namespace rpecot_lab_07.Controllers
 {
@@ -7,6 +8,25 @@ namespace rpecot_lab_07.Controllers
     [ApiController]
     public class CityController : ControllerBase
     {
+
+        private CityRepository _cityRepository;
+
+        public CityController(CityRepository cityRepository)
+        {
+            _cityRepository = cityRepository;
+        }
+
+        [HttpGet("all")]
+        public IEnumerable<City> GetCities()
+        {
+            return _cityRepository.City;
+        }
+        [HttpPost("new")]
+        public IEnumerable<City> AddNewCity([FromBody] City city)
+        {
+            _cityRepository.City.Add(city);
+            return _cityRepository.City;
+        }
 
         [HttpGet("route/{residentName}/{cityName}")]
         public IActionResult GetFromRoute([FromRoute] string residentName, [FromRoute] string cityName)

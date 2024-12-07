@@ -1,3 +1,5 @@
+using rpecot_lab_07.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
