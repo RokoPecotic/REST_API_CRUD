@@ -4,7 +4,7 @@
     public class City
     {
 
-        public City(List<string> residents, string cityname, string mayor, string climate, DateTime datenow)
+        public City(List<string> residents, string cityname, string mayor, string climate, DateTime datenow, Guid id)
         {
             Id = Guid.NewGuid();
             Residents = residents ?? new List<string>();
@@ -23,6 +23,11 @@
 
         public Guid Id { get; set; }
 
-        public DateTime DateNow { get; set; }   
+        public DateTime DateNow { get; set; }
+
+        public string ResidentsAsString() => string.Join(",", Residents);
+
+        public static List<string> ResidentsFromString(string residents) =>
+            residents?.Split(',').ToList() ?? new List<string>();
     }
 }
