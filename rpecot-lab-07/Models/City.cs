@@ -1,4 +1,4 @@
-﻿namespace rpecot_lab_07
+﻿namespace rpecot_lab_07.Models
 {
 
     public class City

@@ -1,4 +1,6 @@
-﻿namespace rpecot_lab_07.Repositories
+﻿using rpecot_lab_07.Models;
+
+namespace rpecot_lab_07.Repositories
 {
     public class CityRepository : ICityRepository
     {

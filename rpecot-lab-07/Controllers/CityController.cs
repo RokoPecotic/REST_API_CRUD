@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using rpecot_lab_07.Models;
 using rpecot_lab_07.Repositories;
 
 namespace rpecot_lab_07.Controllers

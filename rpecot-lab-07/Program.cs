@@ -1,3 +1,4 @@
+using rpecot_lab_07.Logic;
 using rpecot_lab_07.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,8 @@ builder.Services.AddSwaggerGen();
 
 
 builder.Services.AddSingleton<ICityRepository, CitySQLRepository>();
+
+builder.Services.AddSingleton<ICityLogic, CityLogic>();
 
 var app = builder.Build();
 

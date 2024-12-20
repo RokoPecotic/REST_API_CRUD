@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.Sqlite;
+using rpecot_lab_07.Models;
 using System.Data;
 
 namespace rpecot_lab_07.Repositories
