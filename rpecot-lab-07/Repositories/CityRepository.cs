@@ -1,21 +1,44 @@
 ﻿namespace rpecot_lab_07.Repositories
 {
-    public class CityRepository
+    public class CityRepository : ICityRepository
     {
 
-        public List<City> City { get; set; }
+        private List<City> City { get; set; }
+
+        public IEnumerable<City> GetCities()
+        {
+            return City;
+        }
+
+        public IEnumerable<City> AddCity(City city)
+        {
+            City.Add(city);
+            return City;
+        }
+
+        public IEnumerable<City> DeleteCity(Guid id)
+        {
+            City = City.Where(x => x.Id != id).ToList();
+            return City;
+        }
+
+        public IEnumerable<City> UpdateCity(Guid id, City city)
+        {
+            throw new NotImplementedException();
+        }
 
         public CityRepository()
         {
-            City = new List<City>();
-
-            City.Add(new City(
-                residents: new List<string> { "Roko", "Ivan", "Petar" },
-                cityname: "Split",
-                mayor: "Marko",
-                climate: "Sunny",
-                datenow: new DateTime(2025, 07, 12)
-            ));
+            City = new List<City>
+            {
+                new City(
+                    new List<string> { "Marko", "Ante", "Stipe" },
+                    "Split",
+                    "Toni",
+                    "Suncano",
+                    DateTime.Now
+                )
+            };
         }
     }
 }
