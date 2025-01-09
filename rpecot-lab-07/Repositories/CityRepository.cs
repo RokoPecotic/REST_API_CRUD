@@ -4,7 +4,6 @@ namespace rpecot_lab_07.Repositories
 {
     public class CityRepository : ICityRepository
     {
-
         private List<City> City { get; set; }
 
         public IEnumerable<City> GetCities()
@@ -18,15 +17,24 @@ namespace rpecot_lab_07.Repositories
             return City;
         }
 
-        public IEnumerable<City> DeleteCity(Guid id)
+        public IEnumerable<City> DeleteCity(long id)
         {
             City = City.Where(x => x.Id != id).ToList();
             return City;
         }
 
-        public IEnumerable<City> UpdateCity(Guid id, City city)
+        public IEnumerable<City> UpdateCity(long id, City updatedCity)
         {
-            throw new NotImplementedException();
+            var city = City.FirstOrDefault(c => c.Id == id);
+            if (city != null)
+            {
+                city.Residents = updatedCity.Residents;
+                city.CityName = updatedCity.CityName;
+                city.Mayor = updatedCity.Mayor;
+                city.Climate = updatedCity.Climate;
+                city.DateNow = updatedCity.DateNow;
+            }
+            return City;
         }
 
         public CityRepository()
@@ -37,9 +45,9 @@ namespace rpecot_lab_07.Repositories
                     new List<string> { "Marko", "Ante", "Stipe" },
                     "Split",
                     "Toni",
-                    "Suncano",
+                    "Sunny",
                     DateTime.Now,
-                    Guid.NewGuid()
+                    1
                 )
             };
         }

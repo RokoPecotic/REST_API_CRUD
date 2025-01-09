@@ -4,12 +4,9 @@ namespace rpecot_lab_07.Repositories
 {
     public interface ICityRepository
     {
-        public IEnumerable<City> GetCities();
-
-        public IEnumerable<City> AddCity(City city);
-
-        public IEnumerable<City> DeleteCity(Guid id);
-
-        public IEnumerable<City> UpdateCity(Guid id, City city);
+        IEnumerable<City> GetCities();
+        IEnumerable<City> AddCity(City city);
+        IEnumerable<City> DeleteCity(long id);
+        IEnumerable<City> UpdateCity(long id, City city);
     }
 }

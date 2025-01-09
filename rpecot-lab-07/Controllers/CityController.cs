@@ -10,9 +10,9 @@ namespace rpecot_lab_07.Controllers
     public class CityController : ControllerBase
     {
 
-        private CityRepository _cityRepository;
+        private ICityRepository _cityRepository;
 
-        public CityController(CityRepository cityRepository)
+        public CityController(ICityRepository cityRepository)
         {
             _cityRepository = cityRepository;
         }
@@ -20,38 +20,22 @@ namespace rpecot_lab_07.Controllers
         [HttpGet("all")]
         public IEnumerable<City> GetCities()
         {
-            return _cityRepository.City;
+            return _cityRepository.GetCities();
         }
         [HttpPost("new")]
         public IEnumerable<City> AddNewCity([FromBody] City city)
         {
-            city.Id = Guid.NewGuid();
-            _cityRepository.City.Add(city);
-            return _cityRepository.City;
+            return _cityRepository.AddCity(city);
         }
         [HttpDelete("delete/{id}")]
-        public IEnumerable<City> DeleteCity([FromRoute] Guid id)
+        public IEnumerable<City> DeleteCity([FromRoute] long id)
         {
-            _cityRepository.City = _cityRepository.City.Where(x => x.Id != id).ToList();
-            return _cityRepository.City;
+            return _cityRepository.DeleteCity(id);
         }
         [HttpPost("edit/{id}")]
-        public IEnumerable<City> EditCity([FromRoute] Guid id, [FromBody] City newCity)
+        public IEnumerable<City> EditCity([FromRoute] long id, [FromBody] City newCity)
         {
-            var oldCity = _cityRepository.City.FirstOrDefault(x => x.Id == id);
-
-            if (oldCity == null)
-            {
-                return _cityRepository.City;
-            }
-    
-            oldCity.Residents = newCity.Residents;
-            oldCity.CityName = newCity.CityName;
-            oldCity.Mayor = newCity.Mayor;
-            oldCity.Climate = newCity.Climate;
-            oldCity.DateNow = newCity.DateNow;
-
-            return _cityRepository.City;
+            return _cityRepository.UpdateCity(id, newCity);
         }
 
         [HttpGet("route/{residentName}/{cityName}")]

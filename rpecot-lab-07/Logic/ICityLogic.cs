@@ -8,9 +8,9 @@ namespace rpecot_lab_07.Logic
 
         public IEnumerable<City> AddCity(City city);
 
-        public IEnumerable<City> DeleteCity(Guid id);
+        public IEnumerable<City> DeleteCity(long id);
 
-        public IEnumerable<City> UpdateCity(Guid id, City city);
+        public IEnumerable<City> UpdateCity(long id, City city);
 
     }
 }
