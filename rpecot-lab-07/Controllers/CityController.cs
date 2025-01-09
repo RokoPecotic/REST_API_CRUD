@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using rpecot_lab_07.Models;
 using rpecot_lab_07.Repositories;
+using rpecot_lab_07.Logic;
 
 namespace rpecot_lab_07.Controllers
 {
@@ -10,32 +11,32 @@ namespace rpecot_lab_07.Controllers
     public class CityController : ControllerBase
     {
 
-        private ICityRepository _cityRepository;
+        private ICityLogic _cityLogic;
 
-        public CityController(ICityRepository cityRepository)
+        public CityController(ICityLogic cityRepository)
         {
-            _cityRepository = cityRepository;
+            _cityLogic = cityRepository;
         }
 
         [HttpGet("all")]
         public IEnumerable<City> GetCities()
         {
-            return _cityRepository.GetCities();
+            return _cityLogic.GetCities();
         }
         [HttpPost("new")]
         public IEnumerable<City> AddNewCity([FromBody] City city)
         {
-            return _cityRepository.AddCity(city);
+            return _cityLogic.AddCity(city);
         }
         [HttpDelete("delete/{id}")]
         public IEnumerable<City> DeleteCity([FromRoute] long id)
         {
-            return _cityRepository.DeleteCity(id);
+            return _cityLogic.DeleteCity(id);
         }
         [HttpPost("edit/{id}")]
         public IEnumerable<City> EditCity([FromRoute] long id, [FromBody] City newCity)
         {
-            return _cityRepository.UpdateCity(id, newCity);
+            return _cityLogic.UpdateCity(id, newCity);
         }
 
         [HttpGet("route/{residentName}/{cityName}")]

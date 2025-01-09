@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace rpecot_lab_07.Logic
 {
+
     public class CityLogic : ICityLogic
     {
         private readonly ICityRepository _cityRepository;
