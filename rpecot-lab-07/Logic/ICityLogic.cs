@@ -5,6 +5,7 @@ namespace rpecot_lab_07.Logic
     public interface ICityLogic
     {
         public IEnumerable<City> GetCities();
+        public City GetCity(long id);
 
         public IEnumerable<City> AddCity(City city);
 

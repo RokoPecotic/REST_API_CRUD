@@ -10,6 +10,10 @@ namespace rpecot_lab_07.Repositories
         {
             return City;
         }
+        public City GetCity(long id)
+        {
+            throw new NotImplementedException();
+        }
 
         public IEnumerable<City> AddCity(City city)
         {
