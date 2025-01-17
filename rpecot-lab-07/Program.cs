@@ -1,3 +1,5 @@
+using rpecot_lab_07.Configuration;
+using rpecot_lab_07.Logic;
 using rpecot_lab_07.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,7 +11,14 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddSingleton<CityRepository>();
+
+builder.Services.Configure<DBConfiguration>(builder.Configuration.GetSection("Database"));
+
+builder.Services.AddSingleton<ICityRepository, CitySQLRepository>();
+
+builder.Services.AddSingleton<ICityLogic, CityLogic>();
+
+builder.Services.Configure<ValidationConfiguration>(builder.Configuration.GetSection("Validation"));
 
 var app = builder.Build();
 

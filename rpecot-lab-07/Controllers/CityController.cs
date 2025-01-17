@@ -1,56 +1,63 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using rpecot_lab_07.Models;
 using rpecot_lab_07.Repositories;
+using rpecot_lab_07.Logic;
+using rpecot_lab_07.Filters;
+using rpecot_lab_07.DTO;
 
 namespace rpecot_lab_07.Controllers
 {
     [Route("api/[controller]")]
+    [ErrorFilter]
     [ApiController]
     public class CityController : ControllerBase
     {
 
-        private CityRepository _cityRepository;
+        private ICityLogic _cityLogic;
 
-        public CityController(CityRepository cityRepository)
+        public CityController(ICityLogic cityRepository)
         {
-            _cityRepository = cityRepository;
+            _cityLogic = cityRepository;
         }
 
         [HttpGet("all")]
-        public IEnumerable<City> GetCities()
+        public IEnumerable<CityDTO> GetCities()
         {
-            return _cityRepository.City;
+            var cityList = _cityLogic.GetCities();
+            return cityList.Select(x => CityDTO.FromModel(x));
+        }
+        [HttpGet("one/{id}")]
+        public CityDTO GetCity([FromRoute] long id)
+        {
+            var city = _cityLogic.GetCity(id);
+            if (city == null)
+            {
+                return null;
+            }
+            return CityDTO.FromModel(city);
         }
         [HttpPost("new")]
-        public IEnumerable<City> AddNewCity([FromBody] City city)
+        public IEnumerable<CityDTO> AddNewCity([FromBody] NewCityRequestDTO city)
         {
-            city.Id = Guid.NewGuid();
-            _cityRepository.City.Add(city);
-            return _cityRepository.City;
+            City model = city.ToModel();
+
+            var cityList = _cityLogic.AddCity(model);
+            return cityList.Select(x => CityDTO.FromModel(x));
         }
         [HttpDelete("delete/{id}")]
-        public IEnumerable<City> DeleteCity([FromRoute] Guid id)
+        public IEnumerable<CityDTO> DeleteCity([FromRoute] long id)
         {
-            _cityRepository.City = _cityRepository.City.Where(x => x.Id != id).ToList();
-            return _cityRepository.City;
+            var emailList = _cityLogic.DeleteCity(id);
+            return emailList.Select(x => CityDTO.FromModel(x));
+
         }
         [HttpPost("edit/{id}")]
-        public IEnumerable<City> EditCity([FromRoute] Guid id, [FromBody] City newCity)
+        public IEnumerable<CityDTO> EditCity([FromRoute] long id, [FromBody] NewCityRequestDTO newCity)
         {
-            var oldCity = _cityRepository.City.FirstOrDefault(x => x.Id == id);
-
-            if (oldCity == null)
-            {
-                return _cityRepository.City;
-            }
-    
-            oldCity.Residents = newCity.Residents;
-            oldCity.CityName = newCity.CityName;
-            oldCity.Mayor = newCity.Mayor;
-            oldCity.Climate = newCity.Climate;
-            oldCity.DateNow = newCity.DateNow;
-
-            return _cityRepository.City;
+            City model = newCity.ToModel();
+            var cityList = _cityLogic.UpdateCity(id, model);
+            return cityList.Select(x => CityDTO.FromModel(x));
         }
 
         [HttpGet("route/{residentName}/{cityName}")]
