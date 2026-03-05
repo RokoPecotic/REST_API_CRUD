@@ -21,11 +21,11 @@ The API is intended to be consumed by a separate frontend application.
 ## API Endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | /api/cities | Get all cities |
-| GET | /api/cities/{id} | Get city by ID |
-| POST | /api/cities | Create new city |
-| PUT | /api/cities/{id} | Update city |
-| DELETE | /api/cities/{id} | Delete city |
+| GET | /api/city/all | Get all cities |
+| GET | /api/city/one/{id} | Get city by ID |
+| POST | /api/city/new | Create new city |
+| POST | /api/city/edit/{id} | Update city by ID |
+| DELETE | /api/city/delete/{id} | Delete city by ID |
 
 
 ##  Technologies Used
