@@ -18,6 +18,16 @@ The API is intended to be consumed by a separate frontend application.
 - Swagger UI for API testing and documentation  
 
 
+## API Endpoints
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | /api/cities | Get all cities |
+| GET | /api/cities/{id} | Get city by ID |
+| POST | /api/cities | Create new city |
+| PUT | /api/cities/{id} | Update city |
+| DELETE | /api/cities/{id} | Delete city |
+
+
 ##  Technologies Used
 
 - C# / .NET  
@@ -26,4 +36,11 @@ The API is intended to be consumed by a separate frontend application.
 - Dependency Injection  
 - Options Pattern (Configuration Binding)  
 - RESTful API Design  
-- Swagger / OpenAPI  
+- Swagger / OpenAPI
+
+
+## What I Learned
+- Designing layered architecture in ASP.NET Core
+- Working with SQLite and Entity Framework Core
+- RESTful API design and HTTP status codes
+- Input validation and error handling
